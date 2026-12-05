@@ -1,21 +1,28 @@
 # ORION — Orbital Intelligence
 
-A standalone, browser-based particle-orbital interface. No Python, Node.js, build step, or install is required.
+A browser-based personal assistant interface with a live particle-orb, automatic processing states, local utilities, chat history and a secure OmniRoute API bridge.
 
-## Run locally
-Open [index.html](./index.html) in any modern browser.
+## Features
+- 1,500 animated particles, orbital rings, scan effect and responsive UI
+- Chat panel with automatic IDLE → THINKING → RESPONDING transitions
+- Browser-local chat history and notes
+- Local commands: `help`, `time`, `date`, `calc 12*(4+3)`, `note your text`, `notes`, `clear notes`, `status`
+- Export chat as a text file
+- Server-side OmniRoute proxy in `api/chat.js`; API key is never sent to browser JavaScript
+- Voice remains disabled
 
-## Publish with GitHub Pages
-1. Open **Settings → Pages** in this repository.
-2. Under **Build and deployment**, set **Source** to **GitHub Actions**.
-3. The workflow at `.github/workflows/pages.yml` publishes the site on pushes to `main`.
-4. The site URL will be https://zaynxnova.github.io/orion-ai/ once the first deployment succeeds.
+## Hosting limitation
+GitHub Pages only hosts static files and cannot execute `api/chat.js`. The visual UI and local commands work on GitHub Pages, but AI chat requires deploying this same repository to **Vercel** (or another Node serverless host that supports the `api/chat.js` function).
 
-## Current interface
-- 1,500 animated particles forming a rotating sphere
-- Multiple orbital rings, glow effects, and scan line
-- Interactive IDLE, THINKING, RESPONDING, and RESET states
-- Responsive layout for desktop and mobile
+## Enable AI chat on Vercel
+1. Import `zaynxnova/orion-ai` into a Vercel project and deploy.
+2. In **Project → Settings → Environment Variables**, add:
+   - `OMNIROUTE_BASE_URL` = the HTTPS base URL of your reachable OmniRoute server, without a trailing slash and without `/v1`
+   - `OMNIROUTE_API_KEY` = the API key created in OmniRoute → Endpoints
+   - `OMNIROUTE_MODEL` = `auto` (or a model ID returned by your OmniRoute server)
+3. Redeploy after adding the variables.
 
-## Scope
-This is the visual/interface layer only. AI chat/API integration and voice are not enabled yet. Keep private API keys out of browser-side code.
+The OmniRoute server must be reachable from Vercel over HTTPS. A local-only address such as `http://localhost:20128` will NOT work from Vercel. Do not expose an unauthenticated OmniRoute server to the public internet. Keep all API keys in server-side environment variables; never put them in `index.html`, commit history, or chat messages.
+
+## GitHub Pages
+The existing workflow continues publishing the static interface to https://zaynxnova.github.io/orion-ai/. On that host, use local commands and notes; for AI chat, open the Vercel deployment URL after completing the secure backend setup.
